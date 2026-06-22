@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TokoInsight — Dashboard Produk Tokopedia Indonesia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">🛒</span>
+      <div>
+        <div class="brand-name">TokoInsight</div>
+      </div>
+    </div>
+
+    <div class="nav-meta">
+      <span class="source-tag">Kaggle · Tokopedia Listings Dataset</span>
+    </div>
+  </nav>
+
+  <div class="page">
+
+    <!-- HEADER -->
+    <div class="page-header fade-in">
+      <div class="page-header-text">
+        <p class="page-eyebrow">
+          Analisis Produk · Kaggle Tokopedia Listings
+        </p>
+
+        <h1 class="page-title">
+          Dashboard Produk Tokopedia Indonesia
+        </h1>
+
+        <p class="page-subtitle">
+          Visualisasi harga, rating, volume penjualan, dan kategori produk berdasarkan dataset Tokopedia.
+        </p>
+      </div>
+    </div>
+
+    <!-- FILTER -->
+    <div class="filter-bar fade-in">
+
+      <span class="filter-label">Filter Kategori:</span>
+
+      <select id="cat-filter" class="filter-select">
+        <option value="all">Semua Kategori</option>
+      </select>
+
+      <div class="filter-divider"></div>
+
+      <span class="filter-label">Urutkan:</span>
+
+      <select id="sort-filter" class="filter-select">
+        <option value="rating">Rating Tertinggi</option>
+        <option value="sales">Terlaris</option>
+        <option value="reviews">Ulasan Terbanyak</option>
+        <option value="price_asc">Harga Termurah</option>
+        <option value="price_desc">Harga Termahal</option>
+        <option value="discount">Diskon Terbesar</option>
+      </select>
+
+      <span class="filter-info" id="filter-info">
+        Memuat data...
+      </span>
+
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-strip fade-in">
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Produk</span>
+          <span class="kpi-icon green">📦</span>
+        </div>
+
+        <div class="kpi-value" id="kpi-total">—</div>
+
+        <div class="kpi-foot">
+          Listing aktif di dataset
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Rata-rata Rating</span>
+          <span class="kpi-icon yellow">⭐</span>
+        </div>
+
+        <div class="kpi-value" id="kpi-rating">—</div>
+
+        <div class="kpi-foot">
+          Dari skala 1.0 – 5.0
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Median Harga</span>
+          <span class="kpi-icon green">💰</span>
+        </div>
+
+        <div class="kpi-value" id="kpi-price">—</div>
+
+        <div class="kpi-foot">
+          Dalam Rupiah (Rp)
+        </div>
+      </div>
+
+      <div class="kpi-card">
+        <div class="kpi-top">
+          <span class="kpi-label">Total Terjual</span>
+          <span class="kpi-icon orange">🔥</span>
+        </div>
+
+        <div class="kpi-value" id="kpi-sales">—</div>
+
+        <div class="kpi-foot">
+          Akumulasi semua produk
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CHARTS -->
+    <p class="section-label fade-in">
+      Analisis Visual
+    </p>
+
+    <div class="charts-grid fade-in">
+
+      <!-- CHART 1 -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <p class="chart-eyebrow">Distribusi</p>
+            <h2 class="chart-title">Jumlah Produk per Kategori</h2>
+          </div>
+          <span class="chart-badge">Bar</span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="chart-category"></canvas>
+        </div>
+
+        <p class="chart-insight" id="insight-category">
+          Memuat...
+        </p>
+      </div>
+
+      <!-- CHART 2 -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <p class="chart-eyebrow">Perbandingan</p>
+            <h2 class="chart-title">Rata-rata Rating per Kategori</h2>
+          </div>
+          <span class="chart-badge">Bar Horizontal</span>
+        </div>
+
+        <div class="chart-wrap">
+          <canvas id="chart-rating"></canvas>
+        </div>
+
+        <p class="chart-insight" id="insight-rating">
+          Memuat...
+        </p>
+      </div>
+
+      <!-- CHART 3 -->
+      <div class="chart-card">
+        <div class="chart-header">
+          <div>
+            <p class="chart-eyebrow">Proporsi</p>
+            <h2 class="chart-title">Distribusi Segmen Harga</h2>
+          </div>
+          <span class="chart-badge">Doughnut</span>
+        </div>
+
+        <div class="chart-wrap-sm">
+          <canvas id="chart-price-dist"></canvas>
+        </div>
+
+        <p class="chart-insight" id="insight-price">
+          Memuat...
+        </p>
+      </div>
+
+      <!-- CHART 4 -->
+      <div class="chart-card span-full">
+        <div class="chart-header">
+          <div>
+            <p class="chart-eyebrow">Korelasi</p>
+            <h2 class="chart-title">Harga vs Rating Produk</h2>
+          </div>
+          <span class="chart-badge">Scatter</span>
+        </div>
+
+        <div class="chart-wrap-wide">
+          <canvas id="chart-scatter"></canvas>
+        </div>
+
+        <p class="chart-insight" id="insight-scatter">
+          Memuat...
+        </p>
+      </div>
+
+    </div>
+
+    <!-- TABLE -->
+    <p class="section-label fade-in">
+      Data Produk
+    </p>
+
+    <div class="table-card fade-in">
+      <div class="table-card-header">
+        <div>
+          <div class="table-card-title">
+            10 Produk Teratas
+          </div>
+
+          <div class="table-card-sub">
+            Berdasarkan filter dan urutan yang dipilih
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nama Produk</th>
+              <th>Kategori</th>
+              <th>Harga</th>
+              <th>Rating</th>
+              <th>Terjual</th>
+              <th>Kota Seller</th>
+            </tr>
+          </thead>
+
+          <tbody id="product-table-body">
+            <tr>
+              <td colspan="6" class="loading-cell">
+                Memuat data produk...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-source">
+        Sumber data:
+        <a
+          href="https://www.kaggle.com/datasets/pandaa12/indonesia-e-commerce-dataset-tokopedia-listings"
+          target="_blank"
+          rel="noopener">
+          Kaggle — Indonesia E-Commerce Dataset: Tokopedia Listings
+        </a>
+        · Kategori dibuat melalui feature engineering berdasarkan kata kunci pada nama produk.
+      </p>
+
+      <p class="footer-copy">
+        © 2026 TokoInsight
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
